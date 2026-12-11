@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>唐山市路北区市政设施量统计（2026年度）</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;background:#eef2f7;color:#1f2a3a;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.top-strip{height:4px;background:linear-gradient(90deg,#c1272d 0%,#d9453f 30%,#0b2d5c 100%)}
+
+.site-header{background:linear-gradient(135deg,#0a2547 0%,#0b2d5c 45%,#17437e 100%);color:#fff;padding:24px 0;position:relative;overflow:hidden}
+.site-header::after{content:"";position:absolute;right:-80px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.09),transparent 68%)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:16px}
+.emblem{width:56px;height:56px;border-radius:50%;flex-shrink:0;background:radial-gradient(circle at 32% 28%,#f0c86a,#c1272d 62%,#9c1c22);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;letter-spacing:1px;color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.16),0 4px 14px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.brand-text h1{font-size:22px;font-weight:600;letter-spacing:1.2px;line-height:1.3}
+.brand-text p{font-size:12.5px;color:rgba(255,255,255,.72);margin-top:4px;letter-spacing:.4px}
+.header-meta{font-size:12.5px;color:rgba(255,255,255,.62);text-align:right;line-height:1.9;border-left:1px solid rgba(255,255,255,.16);padding-left:22px}
+.header-meta strong{color:#ffd98a;font-weight:600}
+
+.mainnav{background:#081f3d;border-top:1px solid rgba(255,255,255,.07);box-shadow:0 2px 8px rgba(0,0,0,.15);position:sticky;top:0;z-index:100}
+.mainnav ul{display:flex;list-style:none;overflow-x:auto;scrollbar-width:none}
+.mainnav ul::-webkit-scrollbar{display:none}
+.mainnav a{display:block;padding:12px 20px;font-size:13.5px;white-space:nowrap;color:rgba(255,255,255,.76);border-bottom:3px solid transparent;transition:.18s}
+.mainnav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.mainnav a.active{color:#fff;border-bottom-color:#e8b04b;background:rgba(255,255,255,.08)}
+
+.section{padding:28px 0 0}
+.section-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.section-head h2{font-size:18px;font-weight:600;color:#0b2d5c;letter-spacing:.6px;padding-left:13px;position:relative}
+.section-head h2::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:4px;height:18px;border-radius:2px;background:linear-gradient(180deg,#c1272d,#e8b04b)}
+.section-head .sub{font-size:12.5px;color:#6b7a90}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.stat-card{background:#fff;border-radius:10px;padding:16px 18px;position:relative;overflow:hidden;border:1px solid #e2e8f2;box-shadow:0 1px 3px rgba(11,45,92,.06);transition:transform .2s,box-shadow .2s}
+.stat-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#0b2d5c,#3a78c2)}
+.stat-card.bridge::before{background:linear-gradient(180deg,#7c3aed,#a78bfa)}
+.stat-card.wall::before{background:linear-gradient(180deg,#b45309,#f59e0b)}
+.stat-card.drain::before{background:linear-gradient(180deg,#047857,#10b981)}
+.stat-card.other::before{background:linear-gradient(180deg,#be185d,#f472b6)}
+.stat-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,45,92,.13)}
+.stat-card .label{font-size:12px;color:#6b7a90;letter-spacing:.5px;display:flex;align-items:center;gap:6px}
+.stat-card .label .dot{width:7px;height:7px;border-radius:50%;background:#3a78c2;display:inline-block}
+.stat-card.bridge .label .dot{background:#7c3aed}
+.stat-card.wall .label .dot{background:#f59e0b}
+.stat-card.drain .label .dot{background:#10b981}
+.stat-card.other .label .dot{background:#f472b6}
+.stat-card .value{font-size:24px;font-weight:700;color:#0b2d5c;margin-top:5px;font-variant-numeric:tabular-nums;line-height:1.2;word-break:break-all}
+.stat-card .value .unit{font-size:12px;font-weight:400;color:#8794a8;margin-left:4px}
+.stat-card .note{font-size:11.5px;color:#8794a8;margin-top:5px}
+
+.panel{background:#fff;border-radius:10px;border:1px solid #e2e8f2;box-shadow:0 1px 3px rgba(11,45,92,.06);overflow:hidden}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #e8edf5;background:#fbfcfe}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tab{font-family:inherit;font-size:13px;cursor:pointer;transition:.16s;padding:7px 14px;border-radius:6px;border:1px solid #dbe3ef;background:#fff;color:#42536b;font-weight:500;display:inline-flex;align-items:center;gap:7px}
+.tab:hover{border-color:#0b2d5c;color:#0b2d5c}
+.tab.active{background:#0b2d5c;border-color:#0b2d5c;color:#fff;box-shadow:0 3px 10px rgba(11,45,92,.22)}
+.tab .badge{font-size:11px;padding:1px 6px;border-radius:9px;background:#eef2f8;color:#5a6b84;font-variant-numeric:tabular-nums}
+.tab.active .badge{background:rgba(255,255,255,.22);color:#fff}
+.toolbar-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search-box{position:relative}
+.search-box input{font-family:inherit;font-size:13px;color:#1f2a3a;outline:none;padding:8px 12px 8px 34px;width:230px;border:1px solid #dbe3ef;border-radius:6px;background:#fff;transition:.16s}
+.search-box input:focus{border-color:#0b2d5c;box-shadow:0 0 0 3px rgba(11,45,92,.1)}
+.search-box svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#93a1b5}
+
+.btn{font-family:inherit;font-size:13px;cursor:pointer;transition:.16s;padding:8px 14px;border-radius:6px;border:1px solid transparent;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:#0b2d5c;color:#fff;box-shadow:0 2px 8px rgba(11,45,92,.25)}
+.btn-primary:hover{background:#123f78}
+.btn-ghost{background:#fff;border-color:#dbe3ef;color:#42536b}
+.btn-ghost:hover{border-color:#0b2d5c;color:#0b2d5c;background:#f6f9fd}
+
+.table-wrap{overflow:auto;max-height:66vh}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+thead th{position:sticky;top:0;z-index:3;background:#f2f6fb;color:#33475f;font-weight:600;font-size:12.5px;padding:11px 12px;text-align:left;white-space:nowrap;border-bottom:2px solid #dbe3ef}
+tbody td{padding:10px 12px;border-bottom:1px solid #eef2f8;vertical-align:middle}
+tbody tr:hover td{background:#f6f9fd}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.code-cell{color:#7d8ba1;font-size:12px;white-space:nowrap}
+.name-cell{font-weight:600;color:#12233d;white-space:nowrap}
+.empty{text-align:center;padding:48px 20px;color:#93a1b5;font-size:13.5px}
+.cat-tag{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:4px;margin-left:7px;vertical-align:1px}
+.cat-主{background:#e8f0fb;color:#1a4d92}.cat-次{background:#edf7ea;color:#2f7a35}.cat-支{background:#fdf1e7;color:#a8601a}
+.tag-bridge{background:#f3e8ff;color:#6d28d9}.tag-wall{background:#fef3c7;color:#b45309}.tag-drain{background:#d1fae5;color:#047857}.tag-other{background:#fce7f3;color:#be185d}
+
+tfoot td{position:sticky;bottom:0;z-index:3;background:#0b2d5c;color:#fff;font-weight:600;font-size:12.5px;padding:11px 12px;border:none}
+tfoot td.num{color:#ffd98a}
+.row-actions{display:flex;gap:5px;justify-content:flex-end}
+.icon-btn{width:27px;height:27px;border-radius:5px;border:1px solid #dbe3ef;background:#fff;color:#5a6b84;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;justify-content:center}
+.icon-btn:hover{border-color:#0b2d5c;color:#0b2d5c;background:#f2f6fb}
+.icon-btn.danger:hover{border-color:#c1272d;color:#c1272d;background:#fdf2f2}
+
+.modal-mask{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(11,45,92,.45);backdrop-filter:blur(2px)}
+.modal-mask.show{display:flex}
+.modal{background:#fff;border-radius:12px;width:100%;max-width:680px;max-height:90vh;overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.32);animation:modalIn .2s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(-12px) scale(.98)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #e8edf5;background:linear-gradient(135deg,#0b2d5c,#17437e);color:#fff;border-radius:12px 12px 0 0}
+.modal-head h3{font-size:15.5px;font-weight:600;letter-spacing:.5px}
+.modal-close{width:28px;height:28px;border-radius:6px;border:none;cursor:pointer;background:rgba(255,255,255,.14);color:#fff;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.15s}
+.modal-close:hover{background:rgba(255,255,255,.26)}
+.modal-body{padding:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-item{display:flex;flex-direction:column;gap:5px}
+.form-item.full{grid-column:1/-1}
+.form-item label{font-size:12.5px;color:#42536b;font-weight:500}
+.form-item label em{color:#c1272d;font-style:normal}
+.form-item input,.form-item select,.form-item textarea{font-family:inherit;font-size:13px;color:#1f2a3a;outline:none;padding:8px 11px;border:1px solid #dbe3ef;border-radius:6px;background:#fff;transition:.16s;width:100%}
+.form-item input:focus,.form-item select:focus,.form-item textarea:focus{border-color:#0b2d5c;box-shadow:0 0 0 3px rgba(11,45,92,.1)}
+.form-item textarea{resize:vertical;min-height:60px}
+.modal-foot{display:flex;justify-content:flex-end;gap:9px;padding:14px 20px;border-top:1px solid #e8edf5;background:#fbfcfe;border-radius:0 0 12px 12px}
+
+.site-footer{margin-top:40px;background:#081f3d;color:rgba(255,255,255,.62);padding:26px 0;font-size:12px;line-height:2}
+.site-footer strong{color:rgba(255,255,255,.86);font-weight:500}
+.footer-line{height:1px;background:rgba(255,255,255,.1);margin:14px 0}
+
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:#0b2d5c;color:#fff;font-size:13px;padding:10px 22px;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.25s;z-index:2000;display:flex;align-items:center;gap:8px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80;flex-shrink:0}
+
+@media (max-width:900px){
+  .header-meta{border-left:none;padding-left:0;text-align:left;width:100%}
+  .search-box input{width:100%}
+  .toolbar-right{width:100%}
+  .form-grid{grid-template-columns:1fr}
+  .brand-text h1{font-size:18px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 14px}
+  .emblem{width:46px;height:46px;font-size:12px}
+  .brand-text h1{font-size:16px}
+  .stat-card .value{font-size:20px}
+  .mainnav a{padding:11px 14px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<div class="top-strip"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <div class="emblem">市政</div>
+      <div class="brand-text">
+        <h1>唐山市路北区市政设施量统计</h1>
+        <p>2026 年度 · 道路 / 桥梁 / 挡墙 / 排水 / 其它设施</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      填报单位：<strong>唐山市路北区市政设施服务所</strong><br>
+      数据截止：<strong>2026.12.30</strong>
+    </div>
+  </div>
+</header>
+
+<nav class="mainnav">
+  <div class="wrap">
+    <ul>
+      <li><a href="#overview" class="active">统计概览</a></li>
+      <li><a href="#roads">道路明细</a></li>
+      <li><a href="#bridges">桥梁明细</a></li>
+      <li><a href="#walls">挡墙明细</a></li>
+      <li><a href="#drains">排水设施</a></li>
+      <li><a href="#others">其它设施</a></li>
+      <li><a href="#summary">分类汇总</a></li>
+      <li><a href="#validation">数据校验</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="section" id="overview">
+    <div class="section-head">
+      <h2>设施量统计概览</h2>
+      <span class="sub">数据随各模块明细编辑实时联动更新</span>
+    </div>
+    <div class="stat-grid" id="statGrid"></div>
+  </section>
+
+  <!-- 道路 -->
+  <section class="section" id="roads">
+    <div class="section-head">
+      <h2>道路设施明细</h2>
+      <span class="sub">主 / 次 / 支路 · 共 121 条</span>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <div class="tabs" id="roadTabs"></div>
+        <div class="toolbar-right">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="roadSearch" type="text" placeholder="搜索道路名称 / 起止点…">
+          </div>
+          <button class="btn btn-primary" id="btnAddRoad">＋ 新增道路</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:74px">序号</th>
+              <th style="width:180px">道路名称</th>
+              <th>起止点</th>
+              <th class="num" style="width:96px">红线宽(m)</th>
+              <th class="num" style="width:100px">长度(m)</th>
+              <th class="num" style="width:124px">车行道面积(m²)</th>
+              <th class="num" style="width:132px">便道面积(m²)</th>
+              <th class="num" style="width:124px">路缘石(m)</th>
+              <th class="num" style="width:100px">修建年限</th>
+              <th style="width:84px;text-align:right">操作</th>
+            </tr>
+          </thead>
+          <tbody id="roadBody"></tbody>
+          <tfoot id="roadFoot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 桥梁 -->
+  <section class="section" id="bridges">
+    <div class="section-head">
+      <h2>桥梁设施明细</h2>
+      <span class="sub">合计 42 座 · 长度 1849.83 m · 面积 38215.93 m²</span>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <div class="tabs" id="bridgeTabs"></div>
+        <div class="toolbar-right">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="bridgeSearch" type="text" placeholder="搜索桥梁名称 / 分类…">
+          </div>
+          <button class="btn btn-primary" id="btnAddBridge">＋ 新增桥梁</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:58px">序号</th>
+              <th style="width:170px">桥梁名称</th>
+              <th style="width:104px">分类</th>
+              <th class="num" style="width:84px">通载(t)</th>
+              <th class="num" style="width:96px">长度(m)</th>
+              <th class="num" style="width:100px">宽度(m)</th>
+              <th class="num" style="width:108px">面积(m²)</th>
+              <th class="num" style="width:96px">修建年限</th>
+              <th>备注</th>
+              <th style="width:84px;text-align:right">操作</th>
+            </tr>
+          </thead>
+          <tbody id="bridgeBody"></tbody>
+          <tfoot id="bridgeFoot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 挡墙 -->
+  <section class="section" id="walls">
+    <div class="section-head">
+      <h2>挡墙设施明细</h2>
+      <span class="sub">共 36 处 · 长度 12333.74 m · 面积 6438.08 m²</span>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <div class="tabs" id="wallTabs"></div>
+        <div class="toolbar-right">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="wallSearch" type="text" placeholder="搜索道路名称 / 位置…">
+          </div>
+          <button class="btn btn-primary" id="btnAddWall">＋ 新增挡墙</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:58px">序号</th>
+              <th style="width:170px">道路名称</th>
+              <th>位置</th>
+              <th class="num" style="width:100px">长度(m)</th>
+              <th class="num" style="width:96px">宽度(m)</th>
+              <th class="num" style="width:108px">面积(m²)</th>
+              <th class="num" style="width:110px">修建年限</th>
+              <th>备注</th>
+              <th style="width:84px;text-align:right">操作</th>
+            </tr>
+          </thead>
+          <tbody id="wallBody"></tbody>
+          <tfoot id="wallFoot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 排水设施 -->
+  <section class="section" id="drains">
+    <div class="section-head">
+      <h2>排水设施明细</h2>
+      <span class="sub">雨水 / 污水 / 中水 / 给水井 · 共 3 条道路</span>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <div class="tabs" id="drainTabs"></div>
+        <div class="toolbar-right">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="drainSearch" type="text" placeholder="搜索道路名称 / 起止点…">
+          </div>
+          <button class="btn btn-primary" id="btnAddDrain">＋ 新增排水设施</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2" style="width:52px;vertical-align:middle">序号</th>
+              <th rowspan="2" style="width:170px;vertical-align:middle">道路名称</th>
+              <th rowspan="2" style="vertical-align:middle">起止点</th>
+              <th colspan="4" style="text-align:center;background:#e8f4ff">雨水</th>
+              <th colspan="3" style="text-align:center;background:#fff0e6">污水</th>
+              <th colspan="3" style="text-align:center;background:#eaf7ea">中水</th>
+              <th rowspan="2" class="num" style="vertical-align:middle;width:84px">给水井<br>(座)</th>
+              <th rowspan="2" style="vertical-align:middle;width:84px;text-align:right">操作</th>
+            </tr>
+            <tr>
+              <th class="num" style="width:80px;background:#e8f4ff">管径(mm)</th>
+              <th class="num" style="width:92px;background:#e8f4ff">长度(m)</th>
+              <th class="num" style="width:84px;background:#e8f4ff">检查井</th>
+              <th class="num" style="width:84px;background:#e8f4ff">收水口</th>
+              <th class="num" style="width:80px;background:#fff0e6">管径(mm)</th>
+              <th class="num" style="width:92px;background:#fff0e6">长度(m)</th>
+              <th class="num" style="width:84px;background:#fff0e6">检查井</th>
+              <th class="num" style="width:80px;background:#eaf7ea">管径(mm)</th>
+              <th class="num" style="width:92px;background:#eaf7ea">长度(m)</th>
+              <th class="num" style="width:84px;background:#eaf7ea">检查井</th>
+            </tr>
+          </thead>
+          <tbody id="drainBody"></tbody>
+          <tfoot id="drainFoot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 其它设施 -->
+  <section class="section" id="others">
+    <div class="section-head">
+      <h2>其它设施明细</h2>
+      <span class="sub">通信 / 电力 / 路灯 / 各类井 · 共 6 条道路</span>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <div class="tabs" id="otherTabs"></div>
+        <div class="toolbar-right">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="otherSearch" type="text" placeholder="搜索道路名称 / 起止段…">
+          </div>
+          <button class="btn btn-primary" id="btnAddOther">＋ 新增其它设施</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:52px">序号</th>
+              <th style="width:170px">道路名称</th>
+              <th>起止段</th>
+              <th class="num" style="width:96px">通信管道(m)</th>
+              <th class="num" style="width:100px">电力排管(m)</th>
+              <th class="num" style="width:96px">电力隧道(m)</th>
+              <th class="num" style="width:84px">路灯(盏)</th>
+              <th class="num" style="width:84px">灯杆</th>
+              <th class="num" style="width:84px">电力井</th>
+              <th class="num" style="width:84px">燃气井</th>
+              <th class="num" style="width:84px">热力井</th>
+              <th class="num" style="width:84px">通信井</th>
+              <th class="num" style="width:84px">信号井</th>
+              <th style="width:84px;text-align:right">操作</th>
+            </tr>
+          </thead>
+          <tbody id="otherBody"></tbody>
+          <tfoot id="otherFoot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分类汇总 -->
+  <section class="section" id="summary">
+    <div class="section-head">
+      <h2>设施量分类汇总</h2>
+      <span class="sub">道路 / 桥梁 / 挡墙 / 排水 / 其它设施</span>
+    </div>
+    <div class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:160px">设施类别</th>
+            <th class="num">数量</th>
+            <th class="num">总长度 (m)</th>
+            <th class="num">总面积 (m²)</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody id="summaryBody"></tbody>
+        <tfoot id="summaryFoot"></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- 数据校验 -->
+  <section class="section" id="validation">
+    <div class="section-head">
+      <h2>数据校验说明</h2>
+      <span class="sub">与源表汇总数据交叉核对</span>
+    </div>
+    <div class="panel" style="padding:18px 20px">
+      <div id="validationBox" style="font-size:13px;line-height:2"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><strong>唐山市路北区市政设施服务所</strong> &nbsp;|&nbsp; 2026 年度</div>
+    <div class="footer-line"></div>
+    <div>数据来源：《2026年路北区道路及桥梁设施量.xls》《2026年路北区挡墙设施量.xls》《2026年路北区排水设施量.xls》《2026年路北区其它设施量.xls》</div>
+    <div>说明：所有统计均由明细实时计算；各模块支持在线增删改，修改保存于本地浏览器。</div>
+  </div>
+</footer>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">编辑记录</h3>
+      <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+    </div>
+    <form id="editForm" class="modal-body" autocomplete="off"></form>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="modalCancel">取消</button>
+      <button class="btn btn-primary" id="modalSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast ok" id="toast"></div>
+
+<script>
+/* ============================================================
+   一、源数据
+   ============================================================ */
+const ROAD_DATA = {
+  '主': [
+    ['主1','建华西道','北新道-建设路','40',1651,44577,11590,9000,'1982'],
+    ['主2','建华东道','建设路-第二条铁路','32-40',4288,93141,30677,13401,'1982'],
+    ['主3','站前路','南新道-甄家庄','35-60',4867,180761,50356,34611,'—'],
+    ['主4','友谊路','新华西道-长宁道','40-50',4567,120463,72348,27386,'—'],
+    ['主5','滨河路','新华道-建华道','35-40',3141,67062,15870.3,24558,'1989'],
+    ['主6','河北路','大庆道-河北桥','40',1308,35316,8991,7693,'1980'],
+    ['主7','唐马路','缸窑路-唐遵铁路','40',697,14637,5693,1394,'1976'],
+    ['主8','龙泽北路','建华道-长宁道','40',2461,66447,20560,14766,'94-98'],
+    ['主9','车站路（新开路）','新华道-龙泽路','40',415,9471,5055,830,'1975'],
+    ['主10','龙源路','北新道-长宁道','50',3490.611,120469.89,29864.23,30824.55,'—'],
+    ['主11','卫国北路','北新道-龙富南道','40',4313,143113,37638,10481,'—'],
+    ['主12','翔云西道','卫国路-龙源路 / 站前路-竹安路','40-55',4037.53,108381,33046,26329,'2008-2010'],
+    ['主13','友谊北路','长宁道-北外环','50',2609,92619.5,10436,21218,'—'],
+    ['主14','唐胥路（西电路）','谊园道-南湖大道','50',3020,90605,24161,30200,'2011.11.20'],
+    ['主15','站前路南延','南新道-仁和道','50',3276,126477,25124,32677,'2013'],
+    ['主16','龙华东道','工农路-滨河大道 / 缸窑路-唐钢专线铁路','33-60',1385,46332,7683,12859,'2014'],
+    ['主17','朝阳西道','规划三路-友谊路','50-60.58',4230,160459,25015,43349,'—'],
+    ['主18','凤凰路','唐通路-规划八路以南100m','40',1151,50745,5644,10355,'2016.12.15'],
+    ['主19','谊园道（友谊南路）','唐胥路-铁东路桥西侧边','50',1040,38505,4597,8397,'2017.5'],
+    ['主20','正兴道（热电厂北道）','铁东路-唐胥路（西电路）','36',1068,28891,7812,8544,'2019.7.30'],
+    ['主21','大里北路','北新道—长宁道','40',3645,76344,59585,21864,'1997'],
+    ['主22','学院北路','北新道-龙华道','22-60',5225,130240.1,93041,36312.22,'—'],
+    ['主23','朝阳道','友谊路-河西路','30-50',4147.298,97388.1,37146.85,30789.4,'84~93'],
+    ['主24','滨河大道','河北路-建华道','27.5-36',4996.44,113875.61,29964.655,43912.4,'2010-2012'],
+    ['主25','长虹西道','光明路-站前路 / 规划三路-铁路西支路','35-36',3071.29,85035,16819,23589,'—'],
+    ['主26','竹安南路（规划一号路）','北新道-南新道连接线','60',1975,64822,11091,18581,'2013.12.30'],
+    ['主27','竹安北路','裕华道-北新道','25-50',3003,77709.5,12094,27832,'—'],
+    ['主28','仁和道','站前路-唐胥路（西电路）','36',1284,39030,4807,8114,'2020.9.1'],
+    ['主29','园区北路','国矿路-开平南九路','35',1550,48771,9332,11753,'2013.9.30'],
+    ['主30','边各寨路','惠民道-南湖大道北225米','25-36',1345,35178,5699,8376,'2019.10.19'],
+    ['主31','仁泰道','边各寨路-西电路','50',775,25895,3789,6561,'2020.3.31'],
+    ['主32','龙华道南线','滨河路-学院路','21',2134,25607,6725,0,'—'],
+    ['主33','龙华道北线','学院路-西湖滨河路','21',1942,23811,5712,0,'—'],
+    ['主34','友谊路','K1+368-K1+968','50',600,16200,0,0,'—']
+  ],
+  '次': [
+    ['次1','文化路','新华道—建华道','25-30',2176,35676,23808,8670,'1986'],
+    ['次2','钢厂道','滨河路—唐古路','20-26',1627,22298,9506,3180,'1990'],
+    ['次3','光明路','新华道—龙富南道','25',5069,98666,44075,21074,'1981'],
+    ['次4','大里路','北新道—新华道','24',923,9230,10153,3692,'82~85'],
+    ['次5','华岩路','建华道—新华道','19-25',1658,19146,20679,6632,'83~85'],
+    ['次6','华岩北路','建华道—丰源道','—',3002,41151,30047,17979,'80-94'],
+    ['次7','学院路','新华道—北新道','27',921,11052,8289,1820,'82~85'],
+    ['次8','国防西道','光明路—竹安路','20-60',2184,37140,15390,12025,'—'],
+    ['次9','西山道','竹安路—文化路','25-60',6139,94287,67532,16498,'82~85'],
+    ['次10','煤医道','建华道—龙泽路','20',1730,17300,11751,3242,'82~85'],
+    ['次11','翔云道','卫国路—建华道','20',837,11049,5058,2727,'1985'],
+    ['次12','长虹道','卫国路-机场路 / 河西路-光明路','20-35',5212.65,92845.29,50508.2,33990,'1984-2023'],
+    ['次13','裕华道','学院路以西260米-学院路 / 学院路—卫国路 / 华岩路-河西路 / 大里路-龙源路 / 唐安路-竹安路','20-36',5096.684,102490.5,32763.9,34255.5,'1981-2020'],
+    ['次14','河西路','建华道-启新立交桥南辅道、北辅道','20-30',3222.75,56303.32,17725,12931,'—'],
+    ['次15','河东路','河北桥—河东路桥 / 建华道-河东路桥','20',4516,58567.91,45274.64,14422,'1982-2013'],
+    ['次16','河茵路','河茵桥—龙华东道 / 滨河大道-河东路','20',1142.4,11324,10753,2087,'—'],
+    ['次17','荣华道','缸窑路—河茵道','20',1290.7,15488,10433,2268,'1982'],
+    ['次18','兴源道','建华道—站前路','30',4198,65911,62345,28803,'1997'],
+    ['次19','龙泽南路','新华东道—建华道','30-33',3108,74765,35909,6202,'75~98'],
+    ['次20','大城路','龙泽南路-北新道','25',623,7400,9656,3712,'2006.12.30'],
+    ['次21','正义道','光明路-友谊西辅路','22',543.38,10833,2717,3630,'2012.12.13'],
+    ['次22','龙富南道','光明路-华岩路 / 河东路-瓷源路','35',3158,82309,16621,26214,'—'],
+    ['次23','国轩道','经十四路-东十二路以西300m','30',1148,25015,5591,8691,'2016-2017'],
+    ['次24','长虹北辅路','长虹道-光明路唐山市青少年宫南侧路','25',491,9205,1980,2724,'2017.12.26'],
+    ['次25','铁东路','常北道-常南道北146米处 / 谊园道-兴泰道','25',1549,33705,3335,5960,'2019.12.15'],
+    ['次26','长宁北辅路','光明路-友谊路','25',623,10248,1957,3898,'2019.4.29'],
+    ['次27','光明东辅路','长宁道-龙富南道 / 曹家口楼房-朝阳西道','25',722,11741,3153,4211,'2019-2023'],
+    ['次28','高新西道','大里路-友谊路','30',700,17518,2531,5624,'2020.10.1'],
+    ['次29','南新西道','光明路-界碑','23-50',2594,50166,16902,5500,'1988'],
+    ['次30','缸窑路','建华道-河北桥','35',3410,71610,33420,8603,'1971'],
+    ['次31','友谊西辅路','朝阳道南至友谊路-龙富南道','30',2063,31182,25649,14397,'—'],
+    ['次32','友谊东辅路','长宁道-朝阳道南至友谊路 / 龙华道-龙富南道','—',2585,37686,28193,18307,'—'],
+    ['次33','卫国路','新华西道-北新道','30',928,12992,12064,5568,'81~84'],
+    ['次34','水机路','庆南道-大庆道','20',556,5556,5052,1058,'1981'],
+    ['次35','高新东道（庆南道）','河北路-水机路','25',725,8700,7041,1420,'无'],
+    ['次36','裕华西道','华岩北路-卫国路','20',689,7450,5003,1356,'1991'],
+    ['次37','凤凰道','新开路-文化路','22',1127,14030,11873,2287,'85'],
+    ['次38','丰源道','华岩路-卫国路','20',686,8341,4228,3720.55,'2023.6.1'],
+    ['次39','展览路','新华道-凤凰道','20',329,3290,1860,580,'1984-1985'],
+    ['次40','棉纺路','新华道-钢厂道','22',485,5820,3801,918,'1990'],
+    ['次41','国矿路','华北路-铁道','25',887,18704,3743,5618,'2006.7翻修'],
+    ['次42','西窑道','河东路-铁路','25',1260,14316,10812,2552,'—'],
+    ['次43','华北路','钢厂道-国矿路','20',574,7338,5783,1182,'—'],
+    ['次44','体育馆道','建设路-龙泽路','20',1073,10730,8309,2018,'1985'],
+    ['次45','富康道','华岩北路-卫国北路','20',458,4575,4500,914,'1995'],
+    ['次46','唐丰路','会展中心-裕华道','25',919,11495.7,8149,1838,'2005.8'],
+    ['次47','东窑道','河东路~缸窑路','25',715,7150,5569,1403,'82'],
+    ['次48','经一路','园区北路-规划一路','20',564.248,7498,3098,2256.99,'2013.8.29'],
+    ['次49','纬一路','国矿路-经一路','20',260.892,4150,2420,1043.56,'2013.8.29'],
+    ['次50','陶瓷文化创意中心路','东窑道-东窑道','26.5',540,3538,4220,1584,'2013.12'],
+    ['次51','鹭港小区周边路','八条路','20',4805,57660,38440,28830,'2007'],
+    ['次52','南园西路','兴泰道-仁和道','25',1269,31589,4266,8674,'2021.7'],
+    ['次53','惠民路','站前路-边各寨路','25',203,5843,1039,1254,'2020.6.20'],
+    ['次54','常北道','站前南路-南园西路','25',233,3725,1573,1078,'2023.1.7'],
+    ['次55','文化北路','裕华道-朝阳道','25',663,12085,2832,4760,'2020.11.17'],
+    ['次56','仁通道','站前路-唐胥路','25',1278,17897,7391,7391,'2023.6.15']
+  ],
+  '支': [
+    ['支1','六中路','缸窑路~四瓷厂','6-12',1533,7271,2335,2340,'1988'],
+    ['支2','龙华路','河茵路-龙泉路','16',751,6673.93,4856,2773,'1984'],
+    ['支3','陶瓷道','弯道山公园-缸窑路','20',218,1308,2180,436,'1975'],
+    ['支4','机场路','建设路-机场南门','13-15',1878,13219,10912,3756,'1982'],
+    ['支5','荣华东道','缸幺路-第二轧钢厂','11',435,3495,1465,0,'2009'],
+    ['支6','康庄道','文化路-23#小区 / 中医院东南角-凤凰道','15',685,4743,2605,1595,'89'],
+    ['支7','广达街','建设路-文化路','18~20',568,5284,2981,1032,'1991'],
+    ['支8','监理所路','北新道-监理所','11',158,1422,339,158,'1990'],
+    ['支9','开医北街（区政府路）','新开路-区政府','6-10',420,2430,804,840,'1989'],
+    ['支10','龙泉路','龙华路-龙北101楼西5米','17',481,3367,4753,962,'1984'],
+    ['支11','裕丰街','建设路-气象局','15',852,6388,6188,1656,'—'],
+    ['支12','人保路','建设路-建华西道','9',238,1190,60,312,'2003'],
+    ['支13','电视台发射路','建华道-电视台门前','10',518,3105,1990,1035,'1990'],
+    ['支14','华凯路','长虹道-华凯南门','15',209,1254,1387,418,'1996'],
+    ['支15','国安街','卫国路-39#小区','15',1075,8232,3390,1971,'1995'],
+    ['支16','益民街','北新东道-五家庄大街','14',671,6710,2666,1342,'1985'],
+    ['支17','五家庄大街','龙泽路-110特警 / 龙泽路—益民街','8-17',638,6477,4202,1276,'震前'],
+    ['支18','人大北后街','华岩路-建设路','14',471,2826,3520,942,'2010'],
+    ['支19','运输路','国矿路-经一路','22',255,2550,1050,450,'无资料'],
+    ['支20','中院街','建设路—华岩路','10',526,3157,2530,983,'—'],
+    ['支21','华联北街','华岩路-华联','12',231,1155,809,462,'—'],
+    ['支22','草场街','龙泽南路-大城路','12—16',488,3176,3494,905,'1984'],
+    ['支23','华联东路','新华道-西山道','10—16',483,2898,3379,945,'2011.11月上账'],
+    ['支24','静园路','新华道-中院街','10',275,1650,908,399,'2011.11月上账'],
+    ['支25','大里东辅路','空军训练基地门前-朝阳道','22.5',245,3020,1405,435,'2011.1.9'],
+    ['支26','文化宫东路','龙泽路-凤凰道','17',260,1820,2705,520,'2007'],
+    ['支27','市委、市政府小巷','西山道-政府北街','11',200,1180,1403.4,278,'实地量'],
+    ['支28','政府北街','文化路-建设路','11',666,3996,3144,1219,'实地量'],
+    ['支29','燕山小区路','朝阳道-燕山小区','13',212,1272,729,384,'2016.4'],
+    ['支30','乔屯办事处门前小巷','龙泽南路-办事处门前','11.5',94.6,426,608,176,'实地量'],
+    ['支31','西湖滨河路','站前路-龙华道','15',3311,25110,10185,0,'—']
+  ]
+};
+
+/* 桥梁明细 */
+const BRIDGE_DATA = [
+  ['B1','南新立交桥','地道桥',20,426.6,25.2,10750.3,'1984',''],
+  ['B2','新立庄立交桥','地道桥',20,262.5,25,6562.5,'1985',''],
+  ['B3','谊园道铁东路桥','地道桥',20,53,25,1219,'2017.5','钢筋栏杆53m×4道；安全网53m×2道'],
+  ['B4','西山道铁西路桥','地道桥',20,43,'4-12',775,'2019.12.23','便道宽4m×2，车行道宽12m'],
+  ['B5','国防道铁东路桥','地道桥',20,40.9,'—',490.8,'2021.11.10','含桥面286.3m²、便道204.5m²'],
+  ['B6','国防道铁西路桥','地道桥',20,40.9,'—',797.55,'2021.11.10','含桥面552.15m²、便道245.4m²'],
+  ['B7','利民桥','过河桥',20,52.5,16.6,871.5,'1980','跨陡河'],
+  ['B8','河东路桥','过河桥',20,78.6,15.95,1253.67,'1980','跨陡河，钢栏杆175.34m'],
+  ['B9','河茵1#桥','过河桥',20,79.9,14.6,1166.54,'1980','跨陡河'],
+  ['B10','河茵2#桥','过河桥',20,24,15.5,372,'1980','跨李各庄河'],
+  ['B11','荣华1#桥','过河桥',20,77.8,16.5,1283.7,'1979','跨陡河'],
+  ['B12','荣华2#桥','过河桥',20,32.3,16.5,532.95,'1980','跨李各庄河'],
+  ['B13','陶瓷桥','过河桥',10,84,4,336,'1984','跨陡河'],
+  ['B14','3#小区桥','过河桥',15,76,7.1,539.6,'1978','跨陡河，2022.12.31翻修'],
+  ['B15','龙泽路桥','过河桥',20,12,36,432,'1998','跨龙王庙河'],
+  ['B16','南新道桥','过河桥',20,32,21.4,684.8,'1982','跨青龙河'],
+  ['B17','站前桥','过河桥',20,21,37,777,'1994','跨青龙河'],
+  ['B18','建华桥','过河桥',20,70.7,'18×2+5.8×2',2072,'1977','跨陡河，2023.5.15翻修'],
+  ['B19','钢厂桥','过河桥',20,54.3,27.6,1498.68,'1979','跨陡河，2023.8.30翻修'],
+  ['B20','河北桥','过河桥',20,81.9,24.1,1973.79,'1977','跨陡河'],
+  ['B21','国防道桥','过河桥',20,16,20,320,'1998','跨青龙河'],
+  ['B22','李各庄桥','过河桥',14,28.5,'11.75+1.72×2',432.92,'2010','跨李各庄河'],
+  ['B23','宋学新庄1号桥','过河桥','—','—','—','—','—','两河移交，数据待补'],
+  ['B24','宋学新庄2号桥','过河桥','—','—','—','—','—','两河移交，数据待补'],
+  ['B25','友谊路桥','过河桥','—','—','—','—','—','两河移交，数据待补'],
+  ['B26','吴家庄1号桥','过河桥','—','—','—','—','—','两河移交，数据待补'],
+  ['B27','青龙河五孔桥','过河桥','—','—','—','—','—','两河移交，数据待补'],
+  ['B28','吴家庄2号桥','过河桥','—','—','—','—','—','两河移交，数据待补'],
+  ['B29','裕华道桥','过河桥','—','—','—','—','—','两河移交，数据待补'],
+  ['B30','朝阳道桥','过河桥','—','—','—','—','—','两河移交，数据待补'],
+  ['B31','长虹道桥','过河桥','—','—','—','—','—','两河移交，数据待补'],
+  ['B32','翔云道桥','过河桥','—','—','—','—','—','两河移交，数据待补'],
+  ['B33','其余过河桥1','过河桥','—','—','—','—','—','汇总补差，数据待补'],
+  ['B34','其余过河桥2','过河桥','—','—','—','—','—','汇总补差，数据待补'],
+  ['B35','其余过河桥3','过河桥','—','—','—','—','—','汇总补差，数据待补'],
+  ['B36','其余过河桥4','过河桥','—','—','—','—','—','汇总补差，数据待补'],
+  ['B37','其余过河桥5','过河桥','—','—','—','—','—','汇总补差，数据待补'],
+  ['B38','其余过河桥6','过河桥','—','—','—','—','—','汇总补差，数据待补'],
+  ['B39','园区北路公路桥','公路框架桥','—',45,52,2340,'2013.12',''],
+  ['B40','河西路地下通道','地下通道','—',40.43,'—',151.92,'2012.12.10',''],
+  ['B41','翔云道唐山一中天桥','过街天桥','—',36,'—',268.8,'2018.5.20','桥面4m宽，梯道4m宽'],
+  ['B42','刘火新庄小学天桥','过街天桥','—',40,'—',312.91,'2019.4.15','桥面3.4m宽，东梯道4.05m，西梯道4m']
+];
+
+/* 挡墙明细 —— 来自《2026年路北区挡墙设施量.xls》 */
+const WALL_DATA = [
+  ['W1','河西路','电厂南',182,0.24,236.6,'',''],
+  ['W2','河西路','电厂南',61,0.24,109.8,'',''],
+  ['W3','河西路','与建华道交口两侧',354,0.37,354.37,'',''],
+  ['W4','河西路','利民桥-北新道西侧',281,0.5,140.5,'',''],
+  ['W5','龙泽南路','自来水公司处路南',140,0.24,133,'',''],
+  ['W6','龙泽南路','龙泽与建华交叉口处南',160,0.24,224,'',''],
+  ['W7','园区北路','园区北路桥南北两侧',1824,0.37,674.88,'2013.9',''],
+  ['W8','龙富南道','河东路-瓷园路',610,0.24,854,'','614个墩'],
+  ['W9','翔云道','站前路-竹安路地道引道',1376,0.37,509.12,'2017.11',''],
+  ['W10','国防道','站前路-竹安路',352,0.37,130.24,'2021.11.10',''],
+  ['W11','国防道','站前路-竹安路',348,0.37,128.76,'2021.11.10',''],
+  ['W12','国防道','站前路-竹安路',353,0.37,130.61,'2021.11.10',''],
+  ['W13','国防道','站前路-竹安路',349,0.37,129.13,'2021.11.10',''],
+  ['W14','国防道','站前路-竹安路',538,0.37,199.06,'2021.11.10',''],
+  ['W15','国防道','站前路-竹安路',532,0.37,196.84,'2021.11.10',''],
+  ['W16','南新道','站前路至唐山市宝路塑胶有限公司铁路桥西侧',232,0.8,185.6,'2019.11.30','高0.75-2.83'],
+  ['W17','南新道','站前路至唐山市宝路塑胶有限公司铁路桥西侧',233,0.8,186.4,'2019.11.30','高0.67-2.8'],
+  ['W18','南新道','站前路至唐山市宝路塑胶有限公司铁路桥西侧',213,0.8,170.4,'2019.11.30','高0.37-1.47'],
+  ['W19','南新道','站前路至唐山市宝路塑胶有限公司铁路桥西侧',213,0.8,170.4,'2019.11.30','高0.35-1.37'],
+  ['W20','南新道','站前路至唐山市宝路塑胶有限公司铁路桥东侧',138,0.3,41.4,'2019.11.30','高0.5-1.15'],
+  ['W21','南新道','站前路至唐山市宝路塑胶有限公司铁路桥东侧',139,0.3,41.7,'2019.11.30','高1.1-2.65'],
+  ['W22','南新道','站前路至唐山市宝路塑胶有限公司铁路桥东侧',108,0.3,32.4,'2019.11.30','高0.9-1.37'],
+  ['W23','南新道','站前路至唐山市宝路塑胶有限公司铁路桥东侧',109,0.3,32.7,'2019.11.30','高0.48-1.2'],
+  ['W24','竹安北路','裕华道-北新道东侧',97.04,0.37,35.9048,'2019.12',''],
+  ['W25','竹安北路','裕华道-北新道西侧',75.5,0.49,36.995,'2019.12',''],
+  ['W26','谊园道','西电路-西环路北侧1步',224,0.5,112,'2017.5.25',''],
+  ['W27','谊园道','西电路-西环路北侧2步',212,0.5,106,'2017.5.25',''],
+  ['W28','谊园道','西电路-西环路北侧3步',119,0.5,59.5,'2017.5.25',''],
+  ['W29','谊园道','西电路-西环路北侧4步',79,0.5,39.5,'2017.5.25',''],
+  ['W30','谊园道','西电路-西环路南侧1步',224,0.5,112,'2017.5.25',''],
+  ['W31','谊园道','西电路-西环路南侧2步',219,0.5,109.5,'2017.5.25',''],
+  ['W32','谊园道','西电路-西环路南侧3步',135,0.5,67.5,'2017.5.25',''],
+  ['W33','谊园道','西电路-西环路南侧4步',85,0.5,42.5,'2017.5.25',''],
+  ['W34','朝阳西道','唐安路-站前路',678,0.4,271.2,'2020.4.10',''],
+  ['W35','朝阳西道','唐安路-站前路',698,0.4,279.2,'2020.4.10',''],
+  ['W36','工农路','长宁道-龙富南道',643.2,0.24,154.368,'2025.5.31','']
+];
+
+/* 排水设施 —— 来自《2026年路北区排水设施量.xls》 */
+const DRAIN_DATA = [
+  ['DR1','国轩道（新兴规划园区规划八道）','经十四路-东十二路以西300m','','1817','30','66','','1362','29','','813','15','24'],
+  ['DR2','朝阳西道','规划三路-西环路','','1447','30','140','','826','18','','','','5'],
+  ['DR3','凤凰路（新兴制造园区经十二路）','唐通路-规划八路以南100m','','1862','34','70','','3142','39','','889','5','29']
+];
+
+/* 其它设施 —— 来自《2026年路北区其它设施量.xls》 */
+const OTHER_DATA = [
+  ['O1','朝阳西道','规划三路-西环路','','',1082,120,54,37,'',3,14,5,'2017.2.14'],
+  ['O2','凤凰路（新兴制造园区经十二路）','唐通路-规划八路以南100m',1532,1500,'',180,86,48,3,17,33,'','2016.12.15'],
+  ['O3','国轩道（新兴规划园区规划八道）','经十四路-东十二路以西300m',1153,1214,'',138,61,41,2,6,20,'','2016-2017'],
+  ['O4','龙华道南线','滨河路-学院路','','','',72,36,'','','','','',''],
+  ['O5','龙华道北线','学院路-西湖滨河路','','','',76,38,'','','','','',''],
+  ['O6','西湖滨河路','站前路-龙华道','','','',68,68,'','','','','','']
+];
+
+/* 官方汇总（校验用） */
+const EXPECT = {
+  road: {
+    count:121, length:203243.473, roadway:4192964.35, sidewalk:1643719.175, curb:1069829.17
+  },
+  bridge: { count:42, length:1849.83, area:38215.93 },
+  wall: { count:36, length:12333.74, area:6438.0778 },
+  drain: {
+    rainLen:5126, rainWell:94, rainInlet:276, sewLen:5330, sewWell:86,
+    reuseLen:1702, reuseWell:20, waterWell:58
+  },
+  other: {
+    commPipe:2685, powerPipe:2714, powerTunnel:1082, lamp:654,
+    lampPole:343, powerWell:126, gasWell:5, heatWell:26, commWell:67, signalWell:5
+  }
+};
+
+/* ============================================================
+   二、工具
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const num = n => { const v = Number(n); return isFinite(v) ? v : 0; };
+const fmt = (n, d) => {
+  const v = Number(n);
+  if (!isFinite(v) || v === 0) return '—';
+  return v.toLocaleString('zh-CN', {minimumFractionDigits:0, maximumFractionDigits:d===undefined?2:d});
+};
+const sum = (arr, key) => arr.reduce((a, r) => a + num(r[key]), 0);
+const has = v => v !== null && v !== undefined && String(v).trim() !== '' && String(v) !== '—';
+
+/* ============================================================
+   三、数据构造
+   ============================================================ */
+function makeRoads(){ let id=0, out=[]; ['主','次','支'].forEach(c=>{ ROAD_DATA[c].forEach(r=>{ out.push({uid:++id, code:r[0], cat:c, name:r[1], span:r[2], redline:r[3], length:num(r[4]), roadway:num(r[5]), sidewalk:num(r[6]), curb:num(r[7]), year:r[8]}); }); }); return out; }
+
+function makeBridges(){ return BRIDGE_DATA.map((r,i)=>({uid:i+1, code:r[0], name:r[1], type:r[2], capacity:r[3], length:num(r[4]), width:r[5], area:num(r[6]), year:r[7], note:r[8]})); }
+
+function makeWalls(){ return WALL_DATA.map((r,i)=>({uid:i+1, code:r[0], road:r[1], location:r[2], length:num(r[3]), width:r[4], area:num(r[5]), year:r[6], note:r[7]})); }
+
+function makeDrains(){ return DRAIN_DATA.map((r,i)=>({uid:i+1, code:r[0], road:r[1], span:r[2], rainPipe:r[3], rainLen:num(r[4]), rainWell:num(r[5]), rainInlet:num(r[6]), sewPipe:r[7], sewLen:num(r[8]), sewWell:num(r[9]), reusePipe:r[10], reuseLen:num(r[11]), reuseWell:num(r[12]), waterWell:num(r[13])})); }
+
+function makeOthers(){ return OTHER_DATA.map((r,i)=>({uid:i+1, code:r[0], road:r[1], span:r[2], commPipe:num(r[3]), powerPipe:num(r[4]), powerTunnel:num(r[5]), lamp:num(r[6]), lampPole:num(r[7]), powerWell:num(r[8]), gasWell:num(r[9]), heatWell:num(r[10]), commWell:num(r[11]), signalWell:num(r[12]), note:r[13]})); }
+
+const STORE_KEY = 'lubei_facility_2026_v4';
+let roads=[], bridges=[], walls=[], drains=[], others=[];
+let roadCat='all', roadKW='';
+let bridgeCat='all', bridgeKW='';
+let wallKW='';
+let drainKW='';
+let otherKW='';
+
+function loadAll(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      const o = JSON.parse(raw);
+      if(o && Array.isArray(o.roads) && o.roads.length){
+        roads=o.roads; bridges=o.bridges||makeBridges(); walls=o.walls||makeWalls(); drains=o.drains||makeDrains(); others=o.others||makeOthers();
+        return;
+      }
+    }
+  }catch(e){}
+  roads=makeRoads(); bridges=makeBridges(); walls=makeWalls(); drains=makeDrains(); others=makeOthers();
+}
+function saveAll(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify({roads,bridges,walls,drains,others})); }catch(e){}
+}
+
+/* ============================================================
+   四、统计卡片
+   ============================================================ */
+function renderStats(){
+  const cards = [
+    {cls:'', label:'道路总条数', value:roads.length, unit:'条', note:`主 ${roads.filter(r=>r.cat==='主').length} · 次 ${roads.filter(r=>r.cat==='次').length} · 支 ${roads.filter(r=>r.cat==='支').length}`},
+    {cls:'', label:'道路总长度', value:fmt(sum(roads,'length'),2), unit:'m', note:`车行道 ${fmt(sum(roads,'roadway'),2)} m²`},
+    {cls:'bridge', label:'桥梁总座数', value:bridges.length, unit:'座', note:`长度 ${fmt(sum(bridges,'length'),2)} m · 面积 ${fmt(sum(bridges,'area'),2)} m²`},
+    {cls:'wall', label:'挡墙总处数', value:walls.length, unit:'处', note:`长度 ${fmt(sum(walls,'length'),2)} m · 面积 ${fmt(sum(walls,'area'),2)} m²`},
+    {cls:'drain', label:'排水设施道路数', value:drains.length, unit:'条', note:`雨水管 ${fmt(sum(drains,'rainLen'),0)} m · 污水管 ${fmt(sum(drains,'sewLen'),0)} m`},
+    {cls:'other', label:'其它设施道路数', value:others.length, unit:'条', note:`路灯 ${fmt(sum(others,'lamp'),0)} 盏 · 灯杆 ${fmt(sum(others,'lampPole'),0)}`}
+  ];
+  $('statGrid').innerHTML = cards.map(c=>`
+    <div class="stat-card ${c.cls}">
+      <div class="label"><span class="dot"></span>${c.label}</div>
+      <div class="value">${c.value}<span class="unit">${c.unit}</span></div>
+      <div class="note">${c.note}</div>
+    </div>`).join('');
+}
+
+/* ============================================================
+   五、页签
+   ============================================================ */
+function renderTabs(el, defs, active){
+  $(el).innerHTML = defs.map(d=>`
+    <button class="tab ${active===d.key?'active':''}" data-key="${d.key}">${d.label}${d.count!==undefined?`<span class="badge">${d.count}</span>`:''}</button>`).join('');
+}
+
+/* ============================================================
+   六、道路
+   ============================================================ */
+const CAT_LABEL = {'主':'主干道','次':'次干道','支':'支路'};
+function roadList(){
+  const k = roadKW.trim().toLowerCase();
+  return roads.filter(r=>{
+    if(roadCat!=='all' && r.cat!==roadCat) return false;
+    if(!k) return true;
+    return [r.code,r.name,r.span,r.year].some(x=>String(x||'').toLowerCase().includes(k));
+  });
+}
+function renderRoads(){
+  const list = roadList(), body = $('roadBody'), foot = $('roadFoot');
+  if(!list.length){ body.innerHTML = `<tr><td colspan="10" class="empty">未找到匹配的道路记录</td></tr>`; }
+  else{
+    body.innerHTML = list.map(r=>`
+      <tr data-uid="${r.uid}">
+        <td class="code-cell">${esc(r.code)}</td>
+        <td class="name-cell">${esc(r.name)}<span class="cat-tag cat-${r.cat}">${CAT_LABEL[r.cat]}</span></td>
+        <td style="color:#4a5b73">${esc(r.span)}</td>
+        <td class="num">${esc(r.redline)}</td>
+        <td class="num">${fmt(r.length,3)}</td>
+        <td class="num">${fmt(r.roadway,2)}</td>
+        <td class="num">${fmt(r.sidewalk,2)}</td>
+        <td class="num">${fmt(r.curb,2)}</td>
+        <td class="num" style="color:#5a6b84">${esc(r.year)}</td>
+        <td><div class="row-actions">
+          <button class="icon-btn" data-act="edit" data-mod="road" data-uid="${r.uid}">✎</button>
+          <button class="icon-btn danger" data-act="del" data-mod="road" data-uid="${r.uid}">✕</button>
+        </div></td>
+      </tr>`).join('');
+  }
+  foot.innerHTML = `<tr><td colspan="3">合计（当前 ${list.length} 条）</td><td class="num">—</td><td class="num">${fmt(sum(list,'length'),3)}</td><td class="num">${fmt(sum(list,'roadway'),2)}</td><td class="num">${fmt(sum(list,'sidewalk'),2)}</td><td class="num">${fmt(sum(list,'curb'),2)}</td><td class="num">—</td><td></td></tr>`;
+  renderTabs('roadTabs', [
+    {key:'all',label:'全部',count:roads.length},
+    {key:'主',label:'主干道',count:roads.filter(r=>r.cat==='主').length},
+    {key:'次',label:'次干道',count:roads.filter(r=>r.cat==='次').length},
+    {key:'支',label:'支路',count:roads.filter(r=>r.cat==='支').length}
+  ], roadCat);
+}
+
+/* ============================================================
+   七、桥梁
+   ============================================================ */
+const BRIDGE_TYPES = ['地道桥','过河桥','地下通道','公路框架桥','过街天桥'];
+function bridgeList(){
+  const k = bridgeKW.trim().toLowerCase();
+  return bridges.filter(r=>{
+    if(bridgeCat!=='all' && r.type!==bridgeCat) return false;
+    if(!k) return true;
+    return [r.code,r.name,r.type,r.note].some(x=>String(x||'').toLowerCase().includes(k));
+  });
+}
+function renderBridges(){
+  const list = bridgeList(), body = $('bridgeBody'), foot = $('bridgeFoot');
+  if(!list.length){ body.innerHTML = `<tr><td colspan="10" class="empty">未找到匹配的桥梁记录</td></tr>`; }
+  else{
+    body.innerHTML = list.map(r=>`
+      <tr data-uid="${r.uid}">
+        <td class="code-cell">${esc(r.code)}</td>
+        <td class="name-cell">${esc(r.name)}</td>
+        <td><span class="cat-tag tag-bridge" style="margin-left:0">${esc(r.type)}</span></td>
+        <td class="num">${esc(r.capacity)}</td>
+        <td class="num">${fmt(r.length,2)}</td>
+        <td class="num">${esc(r.width)}</td>
+        <td class="num">${fmt(r.area,2)}</td>
+        <td class="num" style="color:#5a6b84">${esc(r.year)}</td>
+        <td style="color:#6b7a90;font-size:12px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(r.note)}">${esc(r.note)||'—'}</td>
+        <td><div class="row-actions">
+          <button class="icon-btn" data-act="edit" data-mod="bridge" data-uid="${r.uid}">✎</button>
+          <button class="icon-btn danger" data-act="del" data-mod="bridge" data-uid="${r.uid}">✕</button>
+        </div></td>
+      </tr>`).join('');
+  }
+  const countBy = t => bridges.filter(r=>r.type===t).length;
+  foot.innerHTML = `<tr><td colspan="2">合计（${bridges.length} 座）</td><td>${BRIDGE_TYPES.map(t=>`${t} ${countBy(t)}座`).join(' · ')}</td><td class="num">—</td><td class="num">${fmt(sum(bridges,'length'),2)}</td><td class="num">—</td><td class="num">${fmt(sum(bridges,'area'),2)}</td><td class="num">—</td><td></td><td></td></tr>`;
+  renderTabs('bridgeTabs', [
+    {key:'all',label:'全部',count:bridges.length},
+    ...BRIDGE_TYPES.map(t=>({key:t,label:t,count:countBy(t)}))
+  ], bridgeCat);
+}
+
+/* ============================================================
+   八、挡墙
+   ============================================================ */
+function wallList(){
+  const k = wallKW.trim().toLowerCase();
+  return walls.filter(r=>{
+    if(!k) return true;
+    return [r.code,r.road,r.location,r.year,r.note].some(x=>String(x||'').toLowerCase().includes(k));
+  });
+}
+function renderWalls(){
+  const list = wallList(), body = $('wallBody'), foot = $('wallFoot');
+  if(!list.length){ body.innerHTML = `<tr><td colspan="9" class="empty">未找到匹配的挡墙记录</td></tr>`; }
+  else{
+    body.innerHTML = list.map(r=>`
+      <tr data-uid="${r.uid}">
+        <td class="code-cell">${esc(r.code)}</td>
+        <td class="name-cell">${esc(r.road)}</td>
+        <td style="color:#4a5b73">${esc(r.location)}</td>
+        <td class="num">${fmt(r.length,2)}</td>
+        <td class="num">${esc(r.width)}</td>
+        <td class="num">${fmt(r.area,2)}</td>
+        <td class="num" style="color:#5a6b84">${esc(r.year)||'—'}</td>
+        <td style="color:#6b7a90;font-size:12px">${esc(r.note)||'—'}</td>
+        <td><div class="row-actions">
+          <button class="icon-btn" data-act="edit" data-mod="wall" data-uid="${r.uid}">✎</button>
+          <button class="icon-btn danger" data-act="del" data-mod="wall" data-uid="${r.uid}">✕</button>
+        </div></td>
+      </tr>`).join('');
+  }
+  foot.innerHTML = `<tr><td colspan="3">合计（${list.length} 处）</td><td class="num">${fmt(sum(list,'length'),2)}</td><td class="num">—</td><td class="num">${fmt(sum(list,'area'),2)}</td><td class="num">—</td><td></td><td></td></tr>`;
+  renderTabs('wallTabs', [{key:'all',label:'全部挡墙',count:walls.length}], 'all');
+}
+
+/* ============================================================
+   九、排水设施
+   ============================================================ */
+function drainList(){
+  const k = drainKW.trim().toLowerCase();
+  return drains.filter(r=>{
+    if(!k) return true;
+    return [r.code,r.road,r.span].some(x=>String(x||'').toLowerCase().includes(k));
+  });
+}
+function renderDrains(){
+  const list = drainList(), body = $('drainBody'), foot = $('drainFoot');
+  if(!list.length){ body.innerHTML = `<tr><td colspan="14" class="empty">未找到匹配的排水设施记录</td></tr>`; }
+  else{
+    body.innerHTML = list.map(r=>`
+      <tr data-uid="${r.uid}">
+        <td class="code-cell">${esc(r.code)}</td>
+        <td class="name-cell">${esc(r.road)}</td>
+        <td style="color:#4a5b73">${esc(r.span)}</td>
+        <td class="num" style="background:#f4faff">${esc(r.rainPipe)||'—'}</td>
+        <td class="num" style="background:#f4faff">${fmt(r.rainLen,0)}</td>
+        <td class="num" style="background:#f4faff">${fmt(r.rainWell,0)}</td>
+        <td class="num" style="background:#f4faff">${fmt(r.rainInlet,0)}</td>
+        <td class="num" style="background:#fff9f4">${esc(r.sewPipe)||'—'}</td>
+        <td class="num" style="background:#fff9f4">${fmt(r.sewLen,0)}</td>
+        <td class="num" style="background:#fff9f4">${fmt(r.sewWell,0)}</td>
+        <td class="num" style="background:#f4fbf4">${esc(r.reusePipe)||'—'}</td>
+        <td class="num" style="background:#f4fbf4">${fmt(r.reuseLen,0)}</td>
+        <td class="num" style="background:#f4fbf4">${fmt(r.reuseWell,0)}</td>
+        <td class="num">${fmt(r.waterWell,0)}</td>
+        <td><div class="row-actions">
+          <button class="icon-btn" data-act="edit" data-mod="drain" data-uid="${r.uid}">✎</button>
+          <button class="icon-btn danger" data-act="del" data-mod="drain" data-uid="${r.uid}">✕</button>
+        </div></td>
+      </tr>`).join('');
+  }
+  foot.innerHTML = `<tr>
+    <td colspan="3">合计（${list.length} 条道路）</td>
+    <td class="num">—</td>
+    <td class="num">${fmt(sum(list,'rainLen'),0)}</td>
+    <td class="num">${fmt(sum(list,'rainWell'),0)}</td>
+    <td class="num">${fmt(sum(list,'rainInlet'),0)}</td>
+    <td class="num">—</td>
+    <td class="num">${fmt(sum(list,'sewLen'),0)}</td>
+    <td class="num">${fmt(sum(list,'sewWell'),0)}</td>
+    <td class="num">—</td>
+    <td class="num">${fmt(sum(list,'reuseLen'),0)}</td>
+    <td class="num">${fmt(sum(list,'reuseWell'),0)}</td>
+    <td class="num">${fmt(sum(list,'waterWell'),0)}</td>
+    <td></td>
+  </tr>`;
+  renderTabs('drainTabs', [{key:'all',label:'全部排水设施',count:drains.length}], 'all');
+}
+
+/* ============================================================
+   十、其它设施
+   ============================================================ */
+function otherList(){
+  const k = otherKW.trim().toLowerCase();
+  return others.filter(r=>{
+    if(!k) return true;
+    return [r.code,r.road,r.span,r.note].some(x=>String(x||'').toLowerCase().includes(k));
+  });
+}
+function renderOthers(){
+  const list = otherList(), body = $('otherBody'), foot = $('otherFoot');
+  if(!list.length){ body.innerHTML = `<tr><td colspan="14" class="empty">未找到匹配的其它设施记录</td></tr>`; }
+  else{
+    body.innerHTML = list.map(r=>`
+      <tr data-uid="${r.uid}">
+        <td class="code-cell">${esc(r.code)}</td>
+        <td class="name-cell">${esc(r.road)}</td>
+        <td style="color:#4a5b73">${esc(r.span)}</td>
+        <td class="num">${fmt(r.commPipe,0)}</td>
+        <td class="num">${fmt(r.powerPipe,0)}</td>
+        <td class="num">${fmt(r.powerTunnel,0)}</td>
+        <td class="num">${fmt(r.lamp,0)}</td>
+        <td class="num">${fmt(r.lampPole,0)}</td>
+        <td class="num">${fmt(r.powerWell,0)}</td>
+        <td class="num">${fmt(r.gasWell,0)}</td>
+        <td class="num">${fmt(r.heatWell,0)}</td>
+        <td class="num">${fmt(r.commWell,0)}</td>
+        <td class="num">${fmt(r.signalWell,0)}</td>
+        <td><div class="row-actions">
+          <button class="icon-btn" data-act="edit" data-mod="other" data-uid="${r.uid}">✎</button>
+          <button class="icon-btn danger" data-act="del" data-mod="other" data-uid="${r.uid}">✕</button>
+        </div></td>
+      </tr>`).join('');
+  }
+  foot.innerHTML = `<tr>
+    <td colspan="3">合计（${list.length} 条道路）</td>
+    <td class="num">${fmt(sum(list,'commPipe'),0)}</td>
+    <td class="num">${fmt(sum(list,'powerPipe'),0)}</td>
+    <td class="num">${fmt(sum(list,'powerTunnel'),0)}</td>
+    <td class="num">${fmt(sum(list,'lamp'),0)}</td>
+    <td class="num">${fmt(sum(list,'lampPole'),0)}</td>
+    <td class="num">${fmt(sum(list,'powerWell'),0)}</td>
+    <td class="num">${fmt(sum(list,'gasWell'),0)}</td>
+    <td class="num">${fmt(sum(list,'heatWell'),0)}</td>
+    <td class="num">${fmt(sum(list,'commWell'),0)}</td>
+    <td class="num">${fmt(sum(list,'signalWell'),0)}</td>
+    <td></td>
+  </tr>`;
+  renderTabs('otherTabs', [{key:'all',label:'全部其它设施',count:others.length}], 'all');
+}
+
+/* ============================================================
+   十一、分类汇总
+   ============================================================ */
+function renderSummary(){
+  const rows = [
+    {label:'道路', count:roads.length, unit:'条', len:sum(roads,'length'), area:sum(roads,'roadway'), note:'车行道面积'},
+    {label:'桥梁', count:bridges.length, unit:'座', len:sum(bridges,'length'), area:sum(bridges,'area'), note:'桥梁面积'},
+    {label:'挡墙', count:walls.length, unit:'处', len:sum(walls,'length'), area:sum(walls,'area'), note:'挡墙面积'},
+    {label:'排水设施', count:drains.length, unit:'条道路', len:sum(drains,'rainLen')+sum(drains,'sewLen')+sum(drains,'reuseLen'), area:0, note:'雨水+污水+中水管长'},
+    {label:'其它设施', count:others.length, unit:'条道路', len:sum(others,'commPipe')+sum(others,'powerPipe')+sum(others,'powerTunnel'), area:0, note:'通信+电力排管+电力隧道'}
+  ];
+  $('summaryBody').innerHTML = rows.map(r=>`
+    <tr>
+      <td style="font-weight:600;color:#0b2d5c">${r.label}</td>
+      <td class="num">${r.count} ${r.unit}</td>
+      <td class="num">${fmt(r.len,2)}</td>
+      <td class="num">${r.area?fmt(r.area,2):'—'}</td>
+      <td style="color:#6b7a90;font-size:12px">${r.note}</td>
+    </tr>`).join('');
+  const totalLen = rows.reduce((a,r)=>a+r.len,0), totalArea = rows.reduce((a,r)=>a+r.area,0);
+  $('summaryFoot').innerHTML = `<tr>
+    <td>合计</td>
+    <td class="num">${rows.reduce((a,r)=>a+r.count,0)}</td>
+    <td class="num">${fmt(totalLen,2)}</td>
+    <td class="num">${fmt(totalArea,2)}</td>
+    <td></td>
+  </tr>`;
+}
+
+/* ============================================================
+   十二、数据校验
+   ============================================================ */
+function renderValidation(){
+  const box = $('validationBox');
+  const rows = [];
+
+  const push = (label, actual, expect, unit, dec) => {
+    const ok = Math.abs(actual - expect) < 0.05;
+    rows.push(`<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;padding:6px 0;border-bottom:1px dashed #eef2f8">
+      <span style="min-width:160px;color:#42536b">${label}</span>
+      <span style="color:#0b2d5c;font-weight:600;font-variant-numeric:tabular-nums">${dec===0?actual:fmt(actual,dec)} ${unit}</span>
+      <span style="color:#93a1b5;font-size:12px">源表：${dec===0?expect:fmt(expect,dec)} ${unit}</span>
+      <span style="margin-left:auto;font-size:12px;font-weight:600;color:${ok?'#2f7a35':'#c1272d'}">${ok?'✓ 一致':'✗ 偏差'}</span>
+    </div>`);
+  };
+
+  // 道路
+  push('道路总条数', roads.length, EXPECT.road.count, '条', 0);
+  push('道路总长度', sum(roads,'length'), EXPECT.road.length, 'm', 3);
+  push('车行道总面积', sum(roads,'roadway'), EXPECT.road.roadway, 'm²', 2);
+  push('人行便道总面积', sum(roads,'sidewalk'), EXPECT.road.sidewalk, 'm²', 2);
+  push('路缘石总长度', sum(roads,'curb'), EXPECT.road.curb, 'm', 2);
+  // 桥梁
+  push('桥梁总座数', bridges.length, EXPECT.bridge.count, '座', 0);
+  push('桥梁总长度', sum(bridges,'length'), EXPECT.bridge.length, 'm', 2);
+  push('桥梁总面积', sum(bridges,'area'), EXPECT.bridge.area, 'm²', 2);
+  // 挡墙
+  push('挡墙总处数', walls.length, EXPECT.wall.count, '处', 0);
+  push('挡墙总长度', sum(walls,'length'), EXPECT.wall.length, 'm', 2);
+  push('挡墙总面积', sum(walls,'area'), EXPECT.wall.area, 'm²', 2);
+  // 排水
+  push('雨水管总长度', sum(drains,'rainLen'), EXPECT.drain.rainLen, 'm', 0);
+  push('雨水检查井', sum(drains,'rainWell'), EXPECT.drain.rainWell, '座', 0);
+  push('雨水收水口', sum(drains,'rainInlet'), EXPECT.drain.rainInlet, '座', 0);
+  push('污水管总长度', sum(drains,'sewLen'), EXPECT.drain.sewLen, 'm', 0);
+  push('污水检查井', sum(drains,'sewWell'), EXPECT.drain.sewWell, '座', 0);
+  push('中水管总长度', sum(drains,'reuseLen'), EXPECT.drain.reuseLen, 'm', 0);
+  push('中水检查井', sum(drains,'reuseWell'), EXPECT.drain.reuseWell, '座', 0);
+  push('给水井', sum(drains,'waterWell'), EXPECT.drain.waterWell, '座', 0);
+  // 其它
+  push('通信管道', sum(others,'commPipe'), EXPECT.other.commPipe, 'm', 0);
+  push('电力排管', sum(others,'powerPipe'), EXPECT.other.powerPipe, 'm', 0);
+  push('电力隧道', sum(others,'powerTunnel'), EXPECT.other.powerTunnel, 'm', 0);
+  push('路灯', sum(others,'lamp'), EXPECT.other.lamp, '盏', 0);
+  push('灯杆', sum(others,'lampPole'), EXPECT.other.lampPole, '根', 0);
+  push('电力井', sum(others,'powerWell'), EXPECT.other.powerWell, '座', 0);
+  push('燃气井', sum(others,'gasWell'), EXPECT.other.gasWell, '座', 0);
+  push('热力井', sum(others,'heatWell'), EXPECT.other.heatWell, '座', 0);
+  push('通信井', sum(others,'commWell'), EXPECT.other.commWell, '座', 0);
+  push('信号井', sum(others,'signalWell'), EXPECT.other.signalWell, '座', 0);
+
+  const allOk = rows.every(r=>!r.includes('✗'));
+  box.innerHTML = `
+    <div style="margin-bottom:12px;padding:11px 15px;border-radius:8px;background:${allOk?'#f0f9f1':'#fdf3f3'};border-left:4px solid ${allOk?'#2f7a35':'#c1272d'};color:${allOk?'#22662a':'#a32020'};font-weight:500">
+      ${allOk?'全部核心指标与源表汇总数据吻合，校验通过。':'当前数据与源表存在偏差（可能经过手工增删改），请核实后使用。'}
+    </div>
+    ${rows.join('')}
+    <div style="margin-top:12px;font-size:12px;color:#93a1b5;line-height:1.9">
+      校验口径：道路车行道面积 = 快车道 + 慢车道 + 混行车道；人行便道面积 = 彩板 + 普板 + 环保砖 + 面包砖 + 大理石板 + 自行车上便道；桥梁面积 = 各桥面积之和；挡墙面积 = 各挡墙面积之和；排水设施按雨水 / 污水 / 中水管长与井座数逐项核对；其它设施按通信 / 电力 / 路灯 / 各类井逐项核对。容差 ±0.05。
+    </div>
+  `;
+}
+
+/* ============================================================
+   十三、统一渲染
+   ============================================================ */
+function renderAll(){
+  renderStats();
+  renderRoads();
+  renderBridges();
+  renderWalls();
+  renderDrains();
+  renderOthers();
+  renderSummary();
+  renderValidation();
+}
+
+/* ============================================================
+   十四、弹窗
+   ============================================================ */
+const modalMask = $('modalMask'), editForm = $('editForm'), modalTitle = $('modalTitle');
+let editing = {mod:null, uid:null};
+
+const FORMS = {
+  road: () => `
+    <div class="form-grid">
+      <div class="form-item"><label>道路分类 <em>*</em></label>
+        <select name="cat"><option value="主">主干道</option><option value="次">次干道</option><option value="支">支路</option></select></div>
+      <div class="form-item"><label>道路名称 <em>*</em></label><input name="name" required></div>
+      <div class="form-item full"><label>起止点</label><input name="span"></div>
+      <div class="form-item"><label>红线宽度 (m)</label><input name="redline"></div>
+      <div class="form-item"><label>修建年限</label><input name="year"></div>
+      <div class="form-item"><label>长度 (m)</label><input name="length" type="number" step="0.001" min="0"></div>
+      <div class="form-item"><label>车行道面积 (m²)</label><input name="roadway" type="number" step="0.01" min="0"></div>
+      <div class="form-item"><label>人行便道面积 (m²)</label><input name="sidewalk" type="number" step="0.01" min="0"></div>
+      <div class="form-item"><label>路缘石长度 (m)</label><input name="curb" type="number" step="0.01" min="0"></div>
+    </div>`,
+  bridge: () => `
+    <div class="form-grid">
+      <div class="form-item"><label>桥梁分类 <em>*</em></label>
+        <select name="type">${BRIDGE_TYPES.map(t=>`<option value="${t}">${t}</option>`).join('')}</select></div>
+      <div class="form-item"><label>桥梁名称 <em>*</em></label><input name="name" required></div>
+      <div class="form-item"><label>通载能力 (t)</label><input name="capacity"></div>
+      <div class="form-item"><label>修建年限</label><input name="year"></div>
+      <div class="form-item"><label>长度 (m)</label><input name="length" type="number" step="0.01" min="0"></div>
+      <div class="form-item"><label>宽度 (m)</label><input name="width"></div>
+      <div class="form-item"><label>面积 (m²)</label><input name="area" type="number" step="0.01" min="0"></div>
+      <div class="form-item full"><label>备注</label><textarea name="note"></textarea></div>
+    </div>`,
+  wall: () => `
+    <div class="form-grid">
+      <div class="form-item"><label>道路名称 <em>*</em></label><input name="road" required></div>
+      <div class="form-item"><label>修建年限</label><input name="year"></div>
+      <div class="form-item full"><label>位置</label><input name="location"></div>
+      <div class="form-item"><label>长度 (m)</label><input name="length" type="number" step="0.01" min="0"></div>
+      <div class="form-item"><label>宽度 (m)</label><input name="width"></div>
+      <div class="form-item"><label>面积 (m²)</label><input name="area" type="number" step="0.01" min="0"></div>
+      <div class="form-item full"><label>备注</label><textarea name="note"></textarea></div>
+    </div>`,
+  drain: () => `
+    <div class="form-grid">
+      <div class="form-item full"><label>道路名称 <em>*</em></label><input name="road" required></div>
+      <div class="form-item full"><label>起止点</label><input name="span"></div>
+      <div class="form-item"><label>雨水管径 (mm)</label><input name="rainPipe"></div>
+      <div class="form-item"><label>雨水长度 (m)</label><input name="rainLen" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>雨水检查井 (座)</label><input name="rainWell" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>雨水收水口 (座)</label><input name="rainInlet" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>污水管径 (mm)</label><input name="sewPipe"></div>
+      <div class="form-item"><label>污水长度 (m)</label><input name="sewLen" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>污水检查井 (座)</label><input name="sewWell" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>中水管径 (mm)</label><input name="reusePipe"></div>
+      <div class="form-item"><label>中水长度 (m)</label><input name="reuseLen" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>中水检查井 (座)</label><input name="reuseWell" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>给水井 (座)</label><input name="waterWell" type="number" step="1" min="0"></div>
+    </div>`,
+  other: () => `
+    <div class="form-grid">
+      <div class="form-item full"><label>道路名称 <em>*</em></label><input name="road" required></div>
+      <div class="form-item full"><label>起止段</label><input name="span"></div>
+      <div class="form-item"><label>通信管道 (m)</label><input name="commPipe" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>电力排管 (m)</label><input name="powerPipe" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>电力隧道 (m)</label><input name="powerTunnel" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>路灯 (盏)</label><input name="lamp" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>灯杆 (根)</label><input name="lampPole" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>电力井 (座)</label><input name="powerWell" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>燃气井 (座)</label><input name="gasWell" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>热力井 (座)</label><input name="heatWell" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>通信井 (座)</label><input name="commWell" type="number" step="1" min="0"></div>
+      <div class="form-item"><label>信号井 (座)</label><input name="signalWell" type="number" step="1" min="0"></div>
+      <div class="form-item full"><label>备注</label><textarea name="note"></textarea></div>
+    </div>`
+};
+
+const MOD_META = {
+  road: {title:'道路记录', list:()=>roads, save:v=>{roads=v;}, nextCode:cat=>{const m=roads.filter(r=>r.cat===cat).map(r=>{const n=String(r.code).match(/(\d+)/);return n?+n[1]:0});return cat+(Math.max(0,...m)+1);}},
+  bridge: {title:'桥梁记录', list:()=>bridges, save:v=>{bridges=v;}, nextCode:()=>{const m=bridges.map(r=>{const n=String(r.code).match(/(\d+)/);return n?+n[1]:0});return 'B'+(Math.max(0,...m)+1);}},
+  wall: {title:'挡墙记录', list:()=>walls, save:v=>{walls=v;}, nextCode:()=>{const m=walls.map(r=>{const n=String(r.code).match(/(\d+)/);return n?+n[1]:0});return 'W'+(Math.max(0,...m)+1);}},
+  drain: {title:'排水设施记录', list:()=>drains, save:v=>{drains=v;}, nextCode:()=>{const m=drains.map(r=>{const n=String(r.code).match(/(\d+)/);return n?+n[1]:0});return 'DR'+(Math.max(0,...m)+1);}},
+  other: {title:'其它设施记录', list:()=>others, save:v=>{others=v;}, nextCode:()=>{const m=others.map(r=>{const n=String(r.code).match(/(\d+)/);return n?+n[1]:0});return 'O'+(Math.max(0,...m)+1);}}
+};
+
+function openModal(mod, data){
+  editing = {mod, uid: data?data.uid:null};
+  modalTitle.textContent = data ? `编辑${MOD_META[mod].title}` : `新增${MOD_META[mod].title}`;
+  editForm.innerHTML = FORMS[mod]();
+  if(data){
+    Object.keys(data).forEach(k=>{
+      const el = editForm.elements[k];
+      if(el) el.value = data[k]==null?'':data[k];
+    });
+  }
+  modalMask.classList.add('show');
+  setTimeout(()=>{ const f = editForm.querySelector('input,select,textarea'); if(f) f.focus(); }, 60);
+}
+function closeModal(){ modalMask.classList.remove('show'); editing={mod:null,uid:null}; }
+
+function saveForm(){
+  const mod = editing.mod;
+  if(!mod) return;
+  const fd = new FormData(editForm);
+  const meta = MOD_META[mod];
+  let list = meta.list().slice();
+
+  if(mod==='road'){
+    const cat = fd.get('cat'), name = String(fd.get('name')||'').trim();
+    if(!name){ toast('请填写道路名称'); editForm.elements.name.focus(); return; }
+    const payload = {cat, name, span:String(fd.get('span')||'').trim()||'—', redline:String(fd.get('redline')||'').trim()||'—', year:String(fd.get('year')||'').trim()||'—',
+      length:num(fd.get('length')), roadway:num(fd.get('roadway')), sidewalk:num(fd.get('sidewalk')), curb:num(fd.get('curb'))};
+    if(editing.uid){
+      const i = list.findIndex(r=>r.uid===editing.uid);
+      if(i>-1){ payload.code = list[i].cat===cat ? list[i].code : meta.nextCode(cat); list[i] = Object.assign({},list[i],payload); }
+    }else{
+      const maxUid = list.reduce((m,r)=>Math.max(m,r.uid||0),0);
+      list.push(Object.assign({uid:maxUid+1, code:meta.nextCode(cat)}, payload));
+    }
+  }else if(mod==='bridge'){
+    const name = String(fd.get('name')||'').trim(), type = fd.get('type');
+    if(!name){ toast('请填写桥梁名称'); editForm.elements.name.focus(); return; }
+    const payload = {type, name, capacity:String(fd.get('capacity')||'').trim()||'—', year:String(fd.get('year')||'').trim()||'—',
+      length:num(fd.get('length')), width:String(fd.get('width')||'').trim()||'—', area:num(fd.get('area')), note:String(fd.get('note')||'').trim()};
+    if(editing.uid){ const i = list.findIndex(r=>r.uid===editing.uid); if(i>-1){ payload.code=list[i].code; list[i]=Object.assign({},list[i],payload);} }
+    else{ const maxUid = list.reduce((m,r)=>Math.max(m,r.uid||0),0); list.push(Object.assign({uid:maxUid+1, code:meta.nextCode()}, payload)); }
+  }else if(mod==='wall'){
+    const road = String(fd.get('road')||'').trim();
+    if(!road){ toast('请填写道路名称'); editForm.elements.road.focus(); return; }
+    const payload = {road, location:String(fd.get('location')||'').trim()||'—', year:String(fd.get('year')||'').trim()||'',
+      length:num(fd.get('length')), width:String(fd.get('width')||'').trim()||'—', area:num(fd.get('area')), note:String(fd.get('note')||'').trim()};
+    if(editing.uid){ const i = list.findIndex(r=>r.uid===editing.uid); if(i>-1){ payload.code=list[i].code; list[i]=Object.assign({},list[i],payload);} }
+    else{ const maxUid = list.reduce((m,r)=>Math.max(m,r.uid||0),0); list.push(Object.assign({uid:maxUid+1, code:meta.nextCode()}, payload)); }
+  }else if(mod==='drain'){
+    const road = String(fd.get('road')||'').trim();
+    if(!road){ toast('请填写道路名称'); editForm.elements.road.focus(); return; }
+    const payload = {road, span:String(fd.get('span')||'').trim()||'—',
+      rainPipe:String(fd.get('rainPipe')||'').trim(), rainLen:num(fd.get('rainLen')), rainWell:num(fd.get('rainWell')), rainInlet:num(fd.get('rainInlet')),
+      sewPipe:String(fd.get('sewPipe')||'').trim(), sewLen:num(fd.get('sewLen')), sewWell:num(fd.get('sewWell')),
+      reusePipe:String(fd.get('reusePipe')||'').trim(), reuseLen:num(fd.get('reuseLen')), reuseWell:num(fd.get('reuseWell')),
+      waterWell:num(fd.get('waterWell'))};
+    if(editing.uid){ const i = list.findIndex(r=>r.uid===editing.uid); if(i>-1){ payload.code=list[i].code; list[i]=Object.assign({},list[i],payload);} }
+    else{ const maxUid = list.reduce((m,r)=>Math.max(m,r.uid||0),0); list.push(Object.assign({uid:maxUid+1, code:meta.nextCode()}, payload)); }
+  }else if(mod==='other'){
+    const road = String(fd.get('road')||'').trim();
+    if(!road){ toast('请填写道路名称'); editForm.elements.road.focus(); return; }
+    const payload = {road, span:String(fd.get('span')||'').trim()||'—',
+      commPipe:num(fd.get('commPipe')), powerPipe:num(fd.get('powerPipe')), powerTunnel:num(fd.get('powerTunnel')),
+      lamp:num(fd.get('lamp')), lampPole:num(fd.get('lampPole')), powerWell:num(fd.get('powerWell')),
+      gasWell:num(fd.get('gasWell')), heatWell:num(fd.get('heatWell')), commWell:num(fd.get('commWell')),
+      signalWell:num(fd.get('signalWell')), note:String(fd.get('note')||'').trim()};
+    if(editing.uid){ const i = list.findIndex(r=>r.uid===editing.uid); if(i>-1){ payload.code=list[i].code; list[i]=Object.assign({},list[i],payload);} }
+    else{ const maxUid = list.reduce((m,r)=>Math.max(m,r.uid||0),0); list.push(Object.assign({uid:maxUid+1, code:meta.nextCode()}, payload)); }
+  }
+
+  meta.save(list);
+  saveAll();
+  renderAll();
+  const wasEdit = editing.uid !== null;
+  closeModal();
+  toast(wasEdit ? '记录已更新' : '已新增 1 条记录');
+}
+
+/* ============================================================
+   十五、提示
+   ============================================================ */
+let toastTimer = null;
+function toast(msg){
+  const el = $('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove('show'), 2200);
+}
+
+/* ============================================================
+   十六、事件
+   ============================================================ */
+function bind(){
+  $('roadTabs').addEventListener('click', e=>{ const b=e.target.closest('.tab'); if(!b) return; roadCat=b.dataset.key; renderRoads(); });
+  let t1; $('roadSearch').addEventListener('input', e=>{ clearTimeout(t1); t1=setTimeout(()=>{ roadKW=e.target.value; renderRoads(); },150); });
+  $('btnAddRoad').addEventListener('click', ()=>openModal('road'));
+
+  $('bridgeTabs').addEventListener('click', e=>{ const b=e.target.closest('.tab'); if(!b) return; bridgeCat=b.dataset.key; renderBridges(); });
+  let t2; $('bridgeSearch').addEventListener('input', e=>{ clearTimeout(t2); t2=setTimeout(()=>{ bridgeKW=e.target.value; renderBridges(); },150); });
+  $('btnAddBridge').addEventListener('click', ()=>openModal('bridge'));
+
+  let t3; $('wallSearch').addEventListener('input', e=>{ clearTimeout(t3); t3=setTimeout(()=>{ wallKW=e.target.value; renderWalls(); },150); });
+  $('btnAddWall').addEventListener('click', ()=>openModal('wall'));
+
+  let t4; $('drainSearch').addEventListener('input', e=>{ clearTimeout(t4); t4=setTimeout(()=>{ drainKW=e.target.value; renderDrains(); },150); });
+  $('btnAddDrain').addEventListener('click', ()=>openModal('drain'));
+
+  let t5; $('otherSearch').addEventListener('input', e=>{ clearTimeout(t5); t5=setTimeout(()=>{ otherKW=e.target.value; renderOthers(); },150); });
+  $('btnAddOther').addEventListener('click', ()=>openModal('other'));
+
+  document.addEventListener('click', e=>{
+    const btn = e.target.closest('.icon-btn'); if(!btn) return;
+    const mod = btn.dataset.mod, uid = +btn.dataset.uid, act = btn.dataset.act;
+    const map = {road:roads, bridge:bridges, wall:walls, drain:drains, other:others};
+    const target = map[mod].find(r=>r.uid===uid);
+    if(!target) return;
+    if(act==='edit'){ openModal(mod, target); }
+    else if(act==='del'){
+      const label = target.name || target.road || target.code;
+      if(!confirm(`确定删除【${label}】吗？\n删除后各统计将自动重新汇总。`)) return;
+      const list = map[mod].filter(r=>r.uid!==uid);
+      MOD_META[mod].save(list);
+      saveAll(); renderAll(); toast('已删除 1 条记录');
+    }
+  });
+
+  $('modalClose').addEventListener('click', closeModal);
+  $('modalCancel').addEventListener('click', closeModal);
+  $('modalSave').addEventListener('click', saveForm);
+  modalMask.addEventListener('click', e=>{ if(e.target===modalMask) closeModal(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && modalMask.classList.contains('show')) closeModal(); });
+  editForm.addEventListener('submit', e=>{ e.preventDefault(); saveForm(); });
+
+  document.querySelectorAll('.mainnav a').forEach(a=>{
+    a.addEventListener('click', ()=>{ document.querySelectorAll('.mainnav a').forEach(x=>x.classList.remove('active')); a.classList.add('active'); });
+  });
+}
+
+/* ============================================================
+   十七、初始化
+   ============================================================ */
+(function init(){
+  loadAll();
+  renderAll();
+  bind();
+  const checks = [
+    ['道路条数', roads.length, EXPECT.road.count],
+    ['道路长度', sum(roads,'length'), EXPECT.road.length],
+    ['桥梁座数', bridges.length, EXPECT.bridge.count],
+    ['桥梁长度', sum(bridges,'length'), EXPECT.bridge.length],
+    ['桥梁面积', sum(bridges,'area'), EXPECT.bridge.area],
+    ['挡墙处数', walls.length, EXPECT.wall.count],
+    ['挡墙长度', sum(walls,'length'), EXPECT.wall.length],
+    ['挡墙面积', sum(walls,'area'), EXPECT.wall.area],
+    ['雨水管长', sum(drains,'rainLen'), EXPECT.drain.rainLen],
+    ['污水管长', sum(drains,'sewLen'), EXPECT.drain.sewLen],
+    ['中水管长', sum(drains,'reuseLen'), EXPECT.drain.reuseLen],
+    ['通信管道', sum(others,'commPipe'), EXPECT.other.commPipe],
+    ['电力排管', sum(others,'powerPipe'), EXPECT.other.powerPipe],
+    ['路灯盏数', sum(others,'lamp'), EXPECT.other.lamp]
+  ];
+  checks.forEach(([n,a,b])=>{ if(Math.abs(a-b)>0.05) console.warn(`[校验] ${n} → 当前 ${a}，源表 ${b}`); });
+})();
+</script>
+
+</body>
+</html>
